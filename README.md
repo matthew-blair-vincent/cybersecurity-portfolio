@@ -19,37 +19,37 @@
   <a href="#investigations">Investigations</a> ·
   <a href="#oceander">Security at work</a> ·
   <a href="#labs">Lab results</a> ·
-  <a href="https://www.linkedin.com/in/matthew-b-5254b6113/">LinkedIn (sign-in may be required)</a>
+  <a href="https://www.linkedin.com/in/matthew-b-5254b6113/">LinkedIn</a>
 </p>
 
 I’m Matt. In the Parachute Regiment I compared reports of insurgent activity and briefed commanders on the risks to planned operations in Afghanistan. Later, I trained rangers in French in the DRC and combined open-source research with undercover work on a wildlife trafficking investigation in South Africa.
 
-Today I lead security at Oceander CIC. One part of the job is checking whether the evidence supports what’s been reported. A colleague and I compared incident reports with CCTV and occupancy records. In some cases, the records didn’t support the original attribution.
+Today I lead security at Oceander CIC, applying evidence-led investigation, risk assessment and information governance to operational security.
 
 <a name="investigations"></a>
 ## 🔎 Investigations and case notes
 
 ### 📡 [Wireless capture review · 56 packets, no authentication evidence](./lab-notes/wireless-capture-review.md)
 
-**Immersive Labs** · The saved file and the live monitor showed different access points. Here’s why I couldn’t use one to explain the other.
+**Immersive Labs** · Identified a mismatch between capture sources and assessed the limits of the available authentication evidence.
 
-### 🔀 [UniFi · Fixing a VLAN issue and getting the office connected](./lab-notes/vlan-design.md)
+### 🔀 [UniFi · VLAN troubleshooting and network segmentation](./lab-notes/vlan-design.md)
 
-**Workplace networking** · I resolved a VLAN issue, ran Ethernet above a suspended ceiling and installed another access point so we could connect from the office.
+**Workplace networking** · I diagnosed a switch uplink configuration issue, restored connectivity and extended access to the appropriate network.
 
 ### 🛡️ [Cyber Essentials · My contribution to certification](./lab-notes/cyber-essentials.md)
 
-**Workplace case study** · Endpoint protection, account access and the evidence I’d retain for renewal.
+**Workplace case study** · Endpoint protection, account access and control assurance.
 
-### 🛠️ [WordPress recovery · The site loaded, but the layout was wrong](./lab-notes/wordpress-recovery.md)
+### 🛠️ [WordPress recovery · Service recovery and functional validation](./lab-notes/wordpress-recovery.md)
 
-**Operational case study** · A same-day restore brought the site back. Checking navigation and footer links revealed what still needed fixing.
+**Operational case study** · Restored service from backup and validated shared templates and navigation.
 
 ### 📊 [Splunk · Five failures before a successful sign-in](./lab-notes/splunk/README.md)
 
 **Synthetic investigation** · Compare two detection rules on 18 sign-in events. Includes the CSV, SPL and a tested Python cross-check.
 
-### 🐧 [Ubuntu hardening · What did the disk layout actually prove?](./lab-notes/ubuntu-hardening.md)
+### 🐧 [Ubuntu hardening · Storage encryption and boot integrity](./lab-notes/ubuntu-hardening.md)
 
 **Personal lab** · Tracing the encrypted root volume and checking the boot configuration separately.
 
@@ -87,7 +87,7 @@ My longest streak was **48 days**, with 742 activity events recorded over the ye
 
 | Tool | What I worked on | Explore |
 | --- | --- | --- |
-| Splunk | Set out two sign-in rules in SPL. The Python check ran against 18 events. The SPL is untested. | [Synthetic case](./lab-notes/splunk/README.md) · [Python check](./lab-notes/splunk/check.py) |
+| Splunk | Designed two authentication detection rules in SPL and cross-checked expected results in Python using 18 synthetic events. | [Synthetic case](./lab-notes/splunk/README.md) · [Python check](./lab-notes/splunk/check.py) |
 | Linux | Traced the root filesystem back to its encrypted container. | [Ubuntu checks](./lab-notes/ubuntu-hardening.md) |
 | Aircrack-ng | Checked whether a lab capture contained evidence of an authentication exchange. | [Wireless analysis](./lab-notes/wireless-capture-review.md) |
 | Wireshark | Used display filters to isolate traffic and inspect packets. | [Wireshark filter guide](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html) |
@@ -97,4 +97,4 @@ My longest streak was **48 days**, with 742 activity events recorded over the ye
 
 I’m interested in SOC analyst, cyber threat intelligence and security governance roles, especially with organisations that serve the public.
 
-[LinkedIn (sign-in may be required) →](https://www.linkedin.com/in/matthew-b-5254b6113/) · [GitHub profile](https://github.com/matthew-blair-vincent) · [View my CV (PDF)](./Matthew_Blair-Vincent_Cybersecurity_CV.pdf)
+[LinkedIn →](https://www.linkedin.com/in/matthew-b-5254b6113/) · [GitHub profile](https://github.com/matthew-blair-vincent) · [View my CV (PDF)](./Matthew_Blair-Vincent_Cybersecurity_CV.pdf)
