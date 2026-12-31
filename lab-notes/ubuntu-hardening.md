@@ -1,27 +1,21 @@
-# Ubuntu hardening | Checking storage and boot protection separately
+# Ubuntu hardening | Storage encryption and boot integrity
 
-**Personal lab laptop · Ubuntu · December 2026**
+**Personal training lab · Ubuntu · December 2026**
 
-I set up a dedicated Ubuntu laptop for cybersecurity training. I wanted to answer two questions. What protects the files if somebody removes the drive? What checks the software that starts the machine?
+## Objective
 
-## Reading the disk layout
+Assess encryption at rest and boot integrity as separate security controls on a dedicated Linux training system.
 
-I used `lsblk -f` to see how the filesystems fitted together. This is a simplified interpretation of my output, with identifiers and sizes removed.
+## Method
 
-| Layer | What I saw | Interpretation |
-| --- | --- | --- |
-| Disk partition | LUKS2 | Encrypted container for the system volume |
-| Inside the unlocked container | LVM2 | Logical volume management inside the encrypted boundary |
-| Root filesystem | ext4 mounted at `/` | Root data sits inside the encrypted container |
-| Boot partitions | Separate `/boot` and `/boot/efi` | These sit outside that container |
+I examined filesystem and block-device relationships using `lsblk`, tracing the root filesystem through logical volume management to its underlying encrypted container. I also reviewed Secure Boot status, firmware update information and Ubuntu Pro activation.
 
-The important part was the parent-child relationship. Seeing ext4 beside the root mount didn't tell me whether the data underneath was encrypted. Tracing the volume back to its parent did.
-
-## A second check changed the picture
-
-The initial Secure Boot check reported that it was disabled. The storage layout still showed LUKS2. That combination made sense once I separated protection of stored data from verification of boot software.
-
-I reviewed the firmware settings and the Secure Boot database updates offered by the system. A firmware menu selection or an available update doesn't establish what the running OS sees after a restart.
+| Control | Assessment method |
+| --- | --- |
+| Storage encryption | Trace filesystem mounts to the underlying LUKS container |
+| Boot integrity | Check Secure Boot status independently of disk encryption |
+| Firmware maintenance | Review available firmware updates |
+| Security maintenance | Check subscription and individual security service status |
 
 ## Repeatable checks
 
@@ -32,13 +26,10 @@ pro status
 fwupdmgr get-updates
 ```
 
-| Check | What I can report |
-| --- | --- |
-| Root volume | LUKS2-backed layout confirmed |
-| Secure Boot | Initially disabled. A fresh post-reboot result is needed before recording a final state. |
-| Ubuntu Pro | Activation confirmed. Individual service status is a separate check. |
-| Firmware | Reviewed update information. Installation of every offered update remains unverified. |
+## Findings and lessons
 
-I would retain the post-reboot results privately and publish only a summary. Device serial numbers, volume identifiers, recovery material and account details have no place in a public lab report.
+The storage assessment confirmed a LUKS2-backed root filesystem. Encryption of the root volume does not establish protection of every partition or verify the boot chain.
+
+Firmware configuration changes require post-reboot verification, and available updates should not be confused with installed updates. This case study demonstrates the assessment process rather than certifying the device's current security posture.
 
 [Portfolio](../README.md)
