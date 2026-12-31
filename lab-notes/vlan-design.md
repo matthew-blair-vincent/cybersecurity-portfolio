@@ -1,19 +1,27 @@
-# UniFi | Fixing a VLAN issue and getting the office connected
+# UniFi | VLAN troubleshooting and network segmentation
 
-I wanted to put some wired equipment on a separate VLAN. I changed the network on a switch port and promptly lost management access to one of our wireless access points.
+**Workplace networking case study**
 
-## Where the cable went
+## Objective
 
-I'd treated the port as though it only served the kit I wanted to move. When I traced the cable, I realised it fed another switch. Both the wired equipment and the access point were connected to it.
+Separate network traffic while maintaining connectivity and access to the appropriate wireless network.
 
-That changed how I looked at the problem. The link between the switches had to carry several networks. The wired equipment only needed one.
+## Investigation
 
-One possible explanation was that I'd moved the access point's management traffic onto the wrong network. Seeing it go offline in the controller didn't tell me whether people on Wi-Fi had lost their connection as well.
+A switch-port configuration change caused an access point to become unavailable in the management controller. I traced the physical connection and identified that the affected port was an uplink serving multiple devices rather than a dedicated endpoint port.
 
-## Getting the office connected
+The uplink needed to carry multiple networks, whereas the endpoint required only its assigned network. This distinction helped isolate the configuration issue.
 
-I got the original issue sorted and the setup worked well. We also wanted access to the VLAN from our office, so I ran an Ethernet cable above the suspended ceiling and installed another UniFi access point in the office myself. We could then connect to the VLAN from there.
+Controller visibility alone was insufficient to determine the impact on wireless clients.
 
-The first thing I'd do next time is check what's on the other end of the cable before changing a port setting. In this case, one port change affected kit I hadn't intended to touch.
+## Outcome
+
+I resolved the connectivity issue and installed an additional UniFi access point to extend access to the required network.
+
+## Lessons
+
+- Verify physical topology and port roles before changing VLAN assignments.
+- Distinguish endpoint access ports from uplinks carrying multiple networks.
+- Validate management connectivity and client access separately.
 
 [UniFi port guidance](https://help.ui.com/hc/en-us/articles/26136855808919-Switch-Port-VLAN-Assignment-Trunk-Access-Ports) · [Portfolio](../README.md)
