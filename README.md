@@ -1,9 +1,7 @@
-<h1 align="center">🛡️ Cybersecurity Portfolio</h1>
-<h2 align="center">Matthew Blair-Vincent</h2>
+<h1 align="center">Matthew Blair-Vincent</h1>
 
 <p align="center">
-  <strong>Security Lead at Oceander CIC</strong><br>
-  Intelligence Analysis · Security Operations · Governance
+  <strong>Cybersecurity &amp; Intelligence</strong> · North East England · English &amp; French
 </p>
 
 <p align="center">
@@ -12,89 +10,49 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/matthew-blair-vincent/cybersecurity-portfolio/raw/refs/heads/main/Matthew_Blair-Vincent_Cybersecurity_CV.pdf"><img src="https://img.shields.io/badge/Download-CV_%C2%B7_PDF-0077B5?style=for-the-badge&amp;logo=readme&amp;logoColor=white" alt="Download Matthew Blair-Vincent’s CV (PDF)"></a>
+  <strong><a href="./Matthew_Blair-Vincent_Cybersecurity_CV.pdf">View CV (PDF)</a></strong> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/matthew-b-5254b6113/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="https://tryhackme.com/p/Shouldersurfer">TryHackMe</a>
 </p>
 
-<p align="center">
-  <a href="#investigations">Investigations</a> ·
-  <a href="#oceander">Security at work</a> ·
-  <a href="#labs">Lab results</a> ·
-  <a href="https://www.linkedin.com/in/matthew-b-5254b6113/">LinkedIn</a>
-</p>
+I’m Matt, **Security Lead at Oceander CIC**. I configured endpoint protection on every workstation and helped us achieve Cyber Essentials across the whole organisation. Before that, I worked in tactical intelligence with the Parachute Regiment and investigated the wildlife trade in South Africa.
 
-I’m Matt. In the Parachute Regiment I compared reports of insurgent activity and briefed commanders on the risks to planned operations in Afghanistan. Later, I trained rangers in French in the DRC and combined open-source research with undercover work on a wildlife trafficking investigation in South Africa.
-
-Today I lead security at Oceander CIC, applying evidence-led investigation, risk assessment and information governance to operational security.
+I’m looking for a role in **security operations (SOC), cyber threat intelligence or security governance**. I’m particularly interested in work that protects public services.
 
 <a name="investigations"></a>
-## 🔎 Investigations and case notes
+## Which sign-in would you investigate?
 
-### 📡 [Wireless capture review · 56 packets, no authentication evidence](./lab-notes/wireless-capture-review.md)
+**[Splunk SPL and Python · Detection exercise](./lab-notes/splunk/README.md)**
 
-**Immersive Labs** · Identified a mismatch between capture sources and assessed the limits of the available authentication evidence.
+I checked 18 synthetic events for a successful sign-in after five failures in five minutes. Counting by IP address flagged **finch** and **robin**. Two of the failures counted against robin belonged to a different user on the same IP.
 
-### 🔀 [UniFi · VLAN troubleshooting and network segmentation](./lab-notes/vlan-design.md)
+[![Failed attempts in the five minutes before each success. Finch had five on the same account. Robin had three and shared an IP with another account that had two. Tern had three. Only finch met the threshold.](./lab-notes/splunk/sign-in-comparison.svg)](./lab-notes/splunk/README.md)
 
-**Workplace networking** · I diagnosed a switch uplink configuration issue, restored connectivity and extended access to the appropriate network.
-
-### 🛡️ [Cyber Essentials · My contribution to certification](./lab-notes/cyber-essentials.md)
-
-**Workplace case study** · Endpoint protection, account access and control assurance.
-
-### 🛠️ [WordPress recovery · Service recovery and functional validation](./lab-notes/wordpress-recovery.md)
-
-**Operational case study** · Restored service from backup and validated shared templates and navigation.
-
-### 📊 [Splunk · Five failures before a successful sign-in](./lab-notes/splunk/README.md)
-
-**Synthetic investigation** · Compare two detection rules on 18 sign-in events. Includes the CSV, SPL and a tested Python cross-check.
-
-### 🐧 [Ubuntu hardening · Storage encryption and boot integrity](./lab-notes/ubuntu-hardening.md)
-
-**Personal lab** · Tracing the encrypted root volume and checking the boot configuration separately.
+[Read my analysis and handover](./lab-notes/splunk/README.md) · [Inspect the events](./lab-notes/splunk/auth_events.csv) · [View the Python check](./lab-notes/splunk/check.py)
 
 <a name="oceander"></a>
-## 🏢 Security at work · Oceander CIC
+## Security at work
 
-[![Verify Oceander CIC’s Cyber Essentials certificate on BlockMark](https://img.shields.io/badge/Oceander_CIC-Cyber_Essentials_%C2%B7_Apr_2026-087F6D?style=flat-square)](https://registry.blockmarktech.com/certificates/90a676bc-394d-4950-abbd-68a28a8a03fa/)
+Oceander provides supported accommodation. I lead on IT security, data protection and safeguarding.
 
-As co-founder, director and Security Lead, I work across IT security, data protection and safeguarding. In supported accommodation, even a routine request for information can affect a resident’s safety.
+- **[Cyber Essentials and data protection](./lab-notes/cyber-essentials.md)** — I reviewed password and access policies and wrote guidance on keeping sensitive information out of public AI tools. [Oceander’s certificate](https://registry.blockmarktech.com/certificates/90a676bc-394d-4950-abbd-68a28a8a03fa/)
+- **[UniFi network segmentation](./lab-notes/vlan-design.md)** — I traced a VLAN issue to a shared switch uplink, restored connectivity and installed an additional access point so we could use the staff network from the office.
+- **[WordPress recovery](./lab-notes/wordpress-recovery.md)** — I restored the site from a same-day backup and repaired the shared header and footer after spotting that both had reverted.
 
-- **[Cyber Essentials](./lab-notes/cyber-essentials.md)** — helped Oceander achieve certification by strengthening endpoint protection and reviewing password and account access policies.
-- **[Information sharing](./lab-notes/cyber-essentials.md#a-practical-example-of-the-judgement-involved)** — assess what partner agencies need to know and which personal details should stay private.
-- **AI governance** — wrote guidance for staff on keeping sensitive information out of public AI tools.
-- **[Service recovery](./lab-notes/wordpress-recovery.md)** — restored our WordPress site from a same-day backup after a failed plugin update.
+## Intelligence and investigations
+
+In Afghanistan I compared reports of insurgent activity and briefed commanders on the risks to planned operations. I later trained rangers in French in the Democratic Republic of the Congo. In South Africa I combined open-source intelligence (OSINT) with field research and wrote reports for a journalistic investigation.
+
+One habit I’ve kept is checking an account against a second source. At Oceander, a colleague and I compared incident reports with independent records. I flagged cases where the evidence didn’t support the initial claim about who was involved.
 
 <a name="labs"></a>
-## 📊 Lab results
+## Technical labs
 
-*Figures from 28 November 2026, with the TryHackMe ranking updated on 27 December 2026.*
+- **[Wireless packet analysis](./lab-notes/wireless-capture-review.md)** — Why 187 live data frames couldn’t explain what was missing from a 56-packet capture.
+- **[Linux hardening](./lab-notes/ubuntu-hardening.md)** — How I traced Ubuntu’s root filesystem to a LUKS2 encrypted volume and checked Secure Boot separately.
 
-### Immersive Labs
+I completed **316 Immersive Labs exercises** by November 2026, ranking **364th of 8,284**. I reached the **[top 7% on TryHackMe](https://tryhackme.com/p/Shouldersurfer)** in December 2026.
 
-I completed **316 labs** and earned **20,000 points**, ranking **364th of 8,284** (top 4.4%). My exercises covered incident response, digital forensics and wireless security.
+---
 
-[How I spotted a mismatch between a saved capture and a live wireless monitor →](./lab-notes/wireless-capture-review.md)
-
-### [TryHackMe · Shouldersurfer](https://tryhackme.com/p/Shouldersurfer)
-
-[![TryHackMe top 7 percent](https://img.shields.io/badge/TryHackMe-Top_7%25-B42332?style=for-the-badge&logo=tryhackme&logoColor=white)](https://tryhackme.com/p/Shouldersurfer)
-[![Longest streak of 48 days](https://img.shields.io/badge/Streak-48_days-B45309?style=for-the-badge)](https://tryhackme.com/p/Shouldersurfer)
-
-My longest streak was **48 days**, with 742 activity events recorded over the year.
-
-## 🧰 Tools in practice
-
-| Tool | What I worked on | Explore |
-| --- | --- | --- |
-| Splunk | Designed two authentication detection rules in SPL and cross-checked expected results in Python using 18 synthetic events. | [Synthetic case](./lab-notes/splunk/README.md) · [Python check](./lab-notes/splunk/check.py) |
-| Linux | Traced the root filesystem back to its encrypted container. | [Ubuntu checks](./lab-notes/ubuntu-hardening.md) |
-| Aircrack-ng | Checked whether a lab capture contained evidence of an authentication exchange. | [Wireless analysis](./lab-notes/wireless-capture-review.md) |
-| Wireshark | Used display filters to isolate traffic and inspect packets. | [Wireshark filter guide](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html) |
-| Windows | Examined Registry entries for signs of suspicious activity. | [Microsoft guide to startup keys](https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys) |
-
-## 🤝 Get in touch
-
-I’m interested in SOC analyst, cyber threat intelligence and security governance roles, especially with organisations that serve the public.
-
-[LinkedIn →](https://www.linkedin.com/in/matthew-b-5254b6113/) · [GitHub profile](https://github.com/matthew-blair-vincent) · [View my CV (PDF)](./Matthew_Blair-Vincent_Cybersecurity_CV.pdf)
+**[Get in touch on LinkedIn](https://www.linkedin.com/in/matthew-b-5254b6113/)** · [Download my two-page CV](https://github.com/matthew-blair-vincent/cybersecurity-portfolio/raw/refs/heads/main/Matthew_Blair-Vincent_Cybersecurity_CV.pdf)

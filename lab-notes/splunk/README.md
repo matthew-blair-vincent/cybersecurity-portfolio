@@ -1,27 +1,36 @@
-# Splunk investigation | Five failures before a successful sign-in
+# Five failed sign-ins, then a success
 
-**Synthetic training exercise · SPL and Python · No production data**
+**Detection exercise · Splunk SPL and Python · 18 synthetic events**
 
-Three accounts signed in successfully. Which success followed at least five failed attempts for the same account and source address in the previous five minutes?
+I wanted to know which successful sign-ins followed at least five failures for the **same account and source IP** in the previous five minutes. Counting by IP alone gave me two candidates. Checking the accounts left one.
 
-**Result:** Only `finch` qualified. Counting by source alone also flagged `robin`. That second result came from combining two users' failures.
+[View the events](./auth_events.csv) · [Open the Python check](./check.py) · [Jump to the SPL](#splunk-search)
 
-[View the 18 events (CSV)](./auth_events.csv) · [Independent Python check](./check.py)
+![Five-minute counts. Finch has five matching failures, robin has three plus two from another user, and tern has three in the window.](./sign-in-comparison.svg)
 
-## 1. Establish the timeline
+## What changed the decision?
 
-The CSV uses fictional accounts and documentation IP ranges. Upload it to Splunk as a CSV lookup file named `auth_events.csv` in the search app. The searches use the timestamp in each row, so you don't need an index or a production log source.
+| Successful sign-in (UTC) | Same IP | Same IP and account | Decision |
+| --- | ---: | ---: | --- |
+| 09:00:45 · `finch` | 5 | 5 | Review |
+| 09:01:10 · `robin` | 5 | 3 | Below threshold |
+| 09:09:00 · `tern` | 3 | 3 | Below threshold |
 
-```spl
-| inputlookup auth_events.csv
-| eval _time=strptime(utc,"%Y-%m-%dT%H:%M:%S%z")
-| sort 0 + _time
-| table event_id utc account src_ip outcome
-```
+**Finch crossed a time boundary.** Events 01, 02, 03, 06 and 08 all fell within 4 minutes 45 seconds of the successful sign-in. Splitting the log into fixed five-minute blocks at 09:00 would have missed the sequence.
 
-Check for 18 rows, 15 failures and three successes. The times in the table are UTC. All event timestamps in this fixture are distinct.
+**Robin shared an IP address.** Two of the five failures, events 07 and 09, belonged to `wren`. Counting them against `robin` would have created a false positive for this rule.
 
-## 2. Test the broader rule against the narrower one
+**Tern had five failures in total.** By the time the account signed in, the first two failures were more than five minutes old. Only three counted.
+
+## Analyst handover
+
+> Review the 09:00:45 UTC sign-in for `finch` from `192.0.2.11`. Five failed attempts from that address preceded the success. Check the failure reasons, device history, MFA result and activity after sign-in. A user retrying a password could produce the same pattern.
+
+I’d investigate activity across multiple accounts separately. Grouping by account helps with this question, but can hide a pattern spread across users.
+
+## Splunk search
+
+This is my proposed SPL for the exercise. To try it, upload `auth_events.csv` as a CSV lookup in Splunk. It contains 15 failures and three successes, each with a distinct UTC timestamp.
 
 ```spl
 | inputlookup auth_events.csv
@@ -35,30 +44,16 @@ Check for 18 rows, 15 failures and three successes. The times in the table are U
 | table utc account src_ip source_failures pair_failures decision
 ```
 
-I keep failures in the stream until both counts are calculated. Each success contributes zero to the sums. Filtering to successes earlier would discard the very events the rule needs.
+Both counts need the failed events, so I filter for successful sign-ins only after calculating the rolling totals. A success adds zero to each count.
 
-## 3. Expected results
+## Reproducing the result
 
-| Success (UTC) | Account | Source only | Source + account | Decision |
-| --- | --- | ---: | ---: | --- |
-| 09:00:45 | finch | 5 | 5 | Review |
-| 09:01:10 | robin | 5 | 3 | Below threshold |
-| 09:09:00 | tern | 3 | 3 | Below threshold |
+From the repository root, run the following with Python 3.9 or later.
 
-- **finch** — events 01, 02, 03, 06 and 08 precede success 10. The first failure was 4 minutes 45 seconds earlier. Fixed five-minute buckets split this sequence at 09:00.
-- **robin** — events 07 and 09 belong to `wren`. Both accounts used the same source. Only three failures belonged to `robin`.
-- **tern** — five failures appear in the full history, but events 13 and 14 were already outside the window at success 18.
+```bash
+python3 lab-notes/splunk/check.py
+```
 
-## 4. Analyst handover
+The [Python script](./check.py) compares each success directly with earlier failures and checks both counts against the table. It uses only the standard library. The results above were verified in Python. The SPL is untested in Splunk.
 
-> Review the 09:00:45 UTC sign-in for finch from 192.0.2.11. Five failures from the same address preceded it within five minutes. Check the authentication failure reasons, device history, MFA result and activity after sign-in. The available events don't establish who signed in.
-
-A user struggling with a password could produce this sequence. The narrow rule also misses activity spread across accounts or addresses. Multi-account activity warrants a separate detection rule.
-
-## 5. Reproduce the arithmetic
-
-From the repository root, run `python3 lab-notes/splunk/check.py`. The script compares each successful sign-in directly with earlier failures, independently of the SPL. It checks both grouping methods against the table above.
-
-**Validation:** The Python check was run on this fixture. The SPL is a proposed implementation; validation was performed using Python, not a live Splunk instance. Five failures is an exercise threshold, not a production baseline.
-
-[Splunk streamstats reference](https://help.splunk.com/en/splunk-enterprise/spl-search-reference/9.4/search-commands/streamstats) · [Portfolio](../../README.md)
+[Back to the portfolio](../../README.md) · [Wireless capture review](../wireless-capture-review.md)

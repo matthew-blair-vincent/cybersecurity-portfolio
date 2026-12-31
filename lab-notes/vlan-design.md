@@ -1,27 +1,24 @@
-# UniFi | VLAN troubleshooting and network segmentation
+# The UniFi port that served more than one device
 
-**Workplace networking case study**
+**Workplace case study · Network segmentation · VLANs**
 
-## Objective
+I changed the VLAN on a switch port for what I thought was a single wired device. An access point then disappeared from the UniFi controller. That was my first clue that the port was doing more than I’d assumed.
 
-Separate network traffic while maintaining connectivity and access to the appropriate wireless network.
+## Following the cable
 
-## Investigation
+I traced the connection and found a switch uplink. The port carried traffic for several devices, including the access point.
 
-A switch-port configuration change caused an access point to become unavailable in the management controller. I traced the physical connection and identified that the affected port was an uplink serving multiple devices rather than a dedicated endpoint port.
+| Connection | What the link needed to carry |
+| --- | --- |
+| Wired device | The one network assigned to that device |
+| Switch uplink | The networks needed by the devices beyond it, including the management path to the access point |
 
-The uplink needed to carry multiple networks, whereas the endpoint required only its assigned network. This distinction helped isolate the configuration issue.
+Restricting the uplink to one VLAN could interrupt management traffic. Losing sight of the access point in the controller told me I had a management problem. It couldn’t tell me which wireless clients, if any, had lost access.
 
-Controller visibility alone was insufficient to determine the impact on wireless clients.
+## Getting the office connected
 
-## Outcome
+Once I’d resolved the VLAN issue and restored connectivity, I ran an Ethernet cable and installed an additional UniFi access point. That gave us access to the staff network from the office.
 
-I resolved the connectivity issue and installed an additional UniFi access point to extend access to the required network.
+My takeaway was to trace the link before changing a port’s VLAN assignment and check controller access and client connectivity separately.
 
-## Lessons
-
-- Verify physical topology and port roles before changing VLAN assignments.
-- Distinguish endpoint access ports from uplinks carrying multiple networks.
-- Validate management connectivity and client access separately.
-
-[UniFi port guidance](https://help.ui.com/hc/en-us/articles/26136855808919-Switch-Port-VLAN-Assignment-Trunk-Access-Ports) · [Portfolio](../README.md)
+[Back to the portfolio](../README.md) · [Workplace security and Cyber Essentials](./cyber-essentials.md)

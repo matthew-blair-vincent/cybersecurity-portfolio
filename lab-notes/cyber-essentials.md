@@ -1,31 +1,20 @@
-# Cyber Essentials | What I contributed to certification
+# Cyber Essentials at Oceander CIC
 
-**Workplace case study · Security Lead · Oceander CIC**
+**Workplace case study · Security Lead · Endpoint protection and access control**
 
-Oceander CIC achieved whole-organisation Cyber Essentials certification on **9 April 2026**. I helped prepare the organisation by working on endpoint protection, password policies and account access. [View the certificate record on BlockMark](https://registry.blockmarktech.com/certificates/90a676bc-394d-4950-abbd-68a28a8a03fa/).
+Oceander CIC achieved [Cyber Essentials certification for the whole organisation](https://registry.blockmarktech.com/certificates/90a676bc-394d-4950-abbd-68a28a8a03fa/) on **9 April 2026**. I configured antivirus protection on every workstation and reviewed our password and account access policies.
 
-## Control assurance
+## What access does the job actually need?
 
-We provide supported accommodation. A member of staff may need access to sensitive information to help someone, but their role alone doesn't explain which records they need or whether they need administrator privileges.
+We provide supported accommodation. Someone might need to read a record to help a resident, update part of it or manage access for colleagues. Those are three different jobs, each with different permissions.
 
-My approach was to translate security requirements into verifiable device and account controls.
+That distinction shaped how I looked at account access. I started with the task a member of staff needed to carry out. The question for me was whether their permissions went beyond that task, particularly where administrator rights were involved.
 
-| My contribution | Question I’d use to check the control at renewal | Evidence I’d retain privately |
-| --- | --- | --- |
-| Strengthened endpoint protection | Is protection active and up to date on the device being reviewed? | Dated status report matched to the asset register |
-| Reviewed account access policies | Who owns the account, and which tasks require its current permissions? | Role, access decision and review date |
-| Reviewed password policies | Do the settings on the service match the written policy? | Dated configuration record with secrets excluded |
+<a name="a-practical-example-of-the-judgement-involved"></a>
+## Handling sensitive information
 
-The renewal checks and evidence examples are proposed assurance measures.
+I also lead on data protection and safeguarding. When a partner agency asks for information, I check what decision they need to make and which details are relevant. For example, if confirming a date answers the question, sending a full case history would disclose far more than necessary.
 
-## A practical example of the judgement involved
+I applied the same principle when I wrote guidance for staff on keeping sensitive information out of public AI tools. I also updated our privacy policy to include an annual review of how long we keep records.
 
-In information-sharing decisions, I assess purpose, necessity and proportionality, applying data minimisation to protect individuals while supporting legitimate operational needs.
-
-This is a complementary information governance responsibility, separate from the technical certification scope.
-
-## Outcome and limits
-
-The organisation achieved Cyber Essentials (standard certification). For renewal, my priority is to be able to trace each answer back to a current setting, an owner and a date.
-
-[Portfolio](../README.md) · [Related network design case](./vlan-design.md)
+[Back to the portfolio](../README.md) · [UniFi network segmentation](./vlan-design.md)

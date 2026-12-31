@@ -1,35 +1,30 @@
-# Ubuntu hardening | Storage encryption and boot integrity
+# Checking disk encryption on Ubuntu
 
-**Personal training lab · Ubuntu · December 2026**
+**Personal lab · Linux · LUKS2 and Secure Boot · December 2026**
 
-## Objective
+I wanted to check whether the data on my Ubuntu laptop’s root filesystem was encrypted at rest. The first thing I saw alongside the root mount was `ext4`. That told me which filesystem Ubuntu was using, but the answer about encryption was further down the storage stack.
 
-Assess encryption at rest and boot integrity as separate security controls on a dedicated Linux training system.
+## Tracing the root volume
 
-## Method
+I used `lsblk -f` to follow the root mount back through the devices that hold its data.
 
-I examined filesystem and block-device relationships using `lsblk`, tracing the root filesystem through logical volume management to its underlying encrypted container. I also reviewed Secure Boot status, firmware update information and Ubuntu Pro activation.
-
-| Control | Assessment method |
+| Layer | What I found |
 | --- | --- |
-| Storage encryption | Trace filesystem mounts to the underlying LUKS container |
-| Boot integrity | Check Secure Boot status independently of disk encryption |
-| Firmware maintenance | Review available firmware updates |
-| Security maintenance | Check subscription and individual security service status |
+| Root filesystem | An `ext4` filesystem mounted at `/` |
+| Logical volume | The root filesystem sat on a logical volume managed by LVM |
+| Underlying storage | The logical volume was backed by a LUKS2 encrypted container |
 
-## Repeatable checks
+**The root filesystem was encrypted at rest.** Tracing the mount to its parent mattered because a LUKS entry elsewhere in the output could have belonged to a different volume.
+
+## Checking the boot process separately
+
+Disk encryption protects stored data. Secure Boot checks the software loaded during startup. I checked Secure Boot separately and reviewed firmware updates and Ubuntu Pro services.
 
 ```bash
-lsblk -o NAME,TYPE,FSTYPE,MOUNTPOINTS
+lsblk -f
 mokutil --sb-state
-pro status
 fwupdmgr get-updates
+pro status
 ```
 
-## Findings and lessons
-
-The storage assessment confirmed a LUKS2-backed root filesystem. Encryption of the root volume does not establish protection of every partition or verify the boot chain.
-
-Firmware configuration changes require post-reboot verification, and available updates should not be confused with installed updates. This case study demonstrates the assessment process rather than certifying the device's current security posture.
-
-[Portfolio](../README.md)
+[Back to the portfolio](../README.md) · [Wireless packet analysis on Linux](./wireless-capture-review.md)

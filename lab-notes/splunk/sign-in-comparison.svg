@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="286" viewBox="0 0 800 286" role="img" aria-labelledby="title desc">
+  <title id="title">Failed attempts in the five minutes before each successful sign-in</title>
+  <desc id="desc">Five failures match finch. Three match robin and two are for another account at the same IP. Three match tern. Only finch meets the five-failure threshold.</desc>
+  <defs>
+    <linearGradient id="sea" x2="1" y2="0.4">
+      <stop stop-color="#092939"/><stop offset="1" stop-color="#0B1B30"/>
+    </linearGradient>
+    <circle id="same" r="10" fill="#55E4CB"/>
+    <path id="other" d="M0 -12L12 0L0 12L-12 0Z" fill="#FFC37F"/>
+  </defs>
+  <rect width="800" height="286" rx="15" fill="url(#sea)"/>
+  <g font-family="Inter,Arial,sans-serif" fill="#F1F8FF">
+    <g font-size="18" font-weight="bold" letter-spacing="1.1" fill="#B2C8DC">
+      <text x="34" y="39">ACCOUNT</text>
+      <text x="198" y="39">FAILURES BY IP</text>
+      <text x="446" y="39" text-anchor="middle">MATCHED</text>
+      <text x="552" y="39">DECISION</text>
+    </g>
+    <path d="M34 56H766M34 114H766M34 172H766M34 230H766" stroke="#345064" stroke-width="1.4"/>
+    <g transform="translate(0,85)">
+      <text x="34" y="8" font-family="Consolas,monospace" font-size="25" font-weight="bold">finch</text>
+      <use href="#same" x="209"/><use href="#same" x="247"/><use href="#same" x="285"/><use href="#same" x="323"/><use href="#same" x="361"/>
+      <text x="446" y="8" text-anchor="middle" font-size="24" font-weight="bold">5 of 5</text>
+      <text x="552" y="8" font-size="24" fill="#55E4CB" font-weight="bold">Review</text>
+    </g>
+    <g transform="translate(0,143)">
+      <text x="34" y="8" font-family="Consolas,monospace" font-size="25" font-weight="bold">robin</text>
+      <use href="#same" x="209"/><use href="#same" x="247"/><use href="#other" x="285"/><use href="#other" x="323"/><use href="#same" x="361"/>
+      <text x="446" y="8" text-anchor="middle" font-size="24" font-weight="bold">3 of 5</text>
+      <text x="552" y="8" font-size="24" fill="#D1DEEA" font-weight="normal">Below threshold</text>
+    </g>
+    <g transform="translate(0,201)">
+      <text x="34" y="8" font-family="Consolas,monospace" font-size="25" font-weight="bold">tern</text>
+      <use href="#same" x="209"/><use href="#same" x="247"/><use href="#same" x="285"/>
+      <text x="446" y="8" text-anchor="middle" font-size="24" font-weight="bold">3 of 3</text>
+      <text x="552" y="8" font-size="24" fill="#D1DEEA" font-weight="normal">Below threshold</text>
+    </g>
+    <g font-size="20" fill="#D1DEEA">
+      <use href="#same" x="44" y="258"/><text x="67" y="265">Same account</text>
+      <use href="#other" x="242" y="258"/><text x="265" y="265">Other account</text>
+      <text x="766" y="265" text-anchor="end" fill="#A8BDD4">5 min before sign-in</text>
+    </g>
+  </g>
+</svg>

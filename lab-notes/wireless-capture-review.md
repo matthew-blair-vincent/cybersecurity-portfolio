@@ -1,31 +1,22 @@
-# Wireless packet analysis | 56 packets, no authentication evidence
+# Could this capture show a Wi-Fi handshake?
 
-**Immersive Labs · 17 November 2026 · Kali Linux and Aircrack-ng**
+**Immersive Labs · Wireless packet analysis · Kali Linux and Aircrack-ng · November 2026**
 
-The capture opened and the tool identified a wireless network. I initially had two reasons to think I had useful data. The line that mattered was further down the output.
+The saved file contained **56 packets** and listed one wireless network. A live monitor showed **187 data frames** in just 30 seconds. I checked whether those figures described the same traffic before using one to explain the other.
 
-> Packets contained no EAPOL data
+## Comparing the two sources
 
-## What I could establish
-
-I went back through two screenshots from the exercise. I've labelled the access points A and B so the network identifiers stay out of this report.
-
-| Evidence | Observation | What it supports |
+| Source | Observation | What I could establish |
 | --- | --- | --- |
-| Saved capture | 56 packets read, one network listed | The file contained readable traffic for access point A. |
-| Analysis of that file | Zero handshakes detected and no EAPOL data reported | I couldn't assess an authentication exchange from this file. |
-| Later live view | 331 beacons and 187 data frames in a 30-second view | The monitor was seeing traffic for access point B. |
+| Saved capture | 56 packets, one network, no EAPOL frames reported | The file was readable. I couldn’t reconstruct a four-way handshake from it. |
+| Later live view | 331 beacons and 187 data frames in 30 seconds | The monitor was seeing traffic in that interval. |
 
-## The detail I nearly missed
-
-The access point identifier (BSSID) in the saved file differed from the one in the live view. It would have been easy to point to those 187 data frames and say the file should have contained the exchange. That comparison would have mixed two different sources. The live counters also described a different observation window.
-
-EAPOL is the protocol I'd expect to see carrying key exchange messages in this exercise. A total packet count doesn't tell me which protocols were present.
+The **BSSIDs** differed. These identifiers distinguish wireless service sets even when they share a network name. The time windows differed too. That ruled out treating the live counters as a measure of what the file should contain.
 
 ## My assessment
 
-**The saved file was insufficient to answer the question.** I couldn't infer that authentication had failed, that nobody had connected or that the network was secure. I also couldn't establish why the relevant frames were absent.
+In this exercise I was looking for the EAPOL key frames that make up the WPA four-way handshake. The analysis tool reported none in the file. A busy network can still produce a capture that misses the exchange.
 
-For a future investigation I'd record the file name, observation window and a consistent pseudonym for each access point beside every screenshot. That gives the next analyst a way to check whether two observations belong together.
+I could report that the capture lacked the frames I needed. Whether a device had successfully connected remained an open question.
 
-[Back to the portfolio](../README.md)
+[Back to the portfolio](../README.md) · [Sign-in analysis with Splunk and Python](./splunk/README.md)
