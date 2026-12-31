@@ -53,12 +53,12 @@ I keep failures in the stream until both counts are calculated. Each success con
 
 > Review the 09:00:45 UTC sign-in for finch from 192.0.2.11. Five failures from the same address preceded it within five minutes. Check the authentication failure reasons, device history, MFA result and activity after sign-in. The available events don't establish who signed in.
 
-A user struggling with a password could produce this sequence. The narrow rule also misses activity spread across accounts or addresses. I'd keep multi-account activity as a separate line of investigation.
+A user struggling with a password could produce this sequence. The narrow rule also misses activity spread across accounts or addresses. Multi-account activity warrants a separate detection rule.
 
 ## 5. Reproduce the arithmetic
 
 From the repository root, run `python3 lab-notes/splunk/check.py`. The script compares each successful sign-in directly with earlier failures, independently of the SPL. It checks both grouping methods against the table above.
 
-**Validation:** The Python check was run on this fixture. The SPL is provided for reproduction and hasn't been executed in a Splunk instance. Five failures is an exercise threshold, not a production baseline.
+**Validation:** The Python check was run on this fixture. The SPL is a proposed implementation; validation was performed using Python, not a live Splunk instance. Five failures is an exercise threshold, not a production baseline.
 
 [Splunk streamstats reference](https://help.splunk.com/en/splunk-enterprise/spl-search-reference/9.4/search-commands/streamstats) · [Portfolio](../../README.md)
